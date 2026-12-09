@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a16">
+  <meta name="description" content="Shop for electronics and mechanical project components with a demo campus delivery workflow.">
+  <title>Clutch · VIT Campus Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <button class="brand plain" data-view="shop" aria-label="Clutch home"><span class="logo" data-icon="zap"></span><span>Clutch<small>VIT CAMPUS MARKETPLACE</small></span></button>
+      <nav id="student-nav" aria-label="Main navigation" hidden>
+        <button class="nav active" data-view="shop">Shop</button>
+        <button class="nav" data-view="orders">My orders</button>
+      </nav>
+      <div id="account-actions" class="account-actions" hidden>
+        <span id="account-name"></span>
+        <button class="button basket" id="open-cart"><span data-icon="bag"></span> Cart <span id="cart-count">0</span></button>
+        <button class="button secondary" id="sign-out">Sign out</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="sign-in" class="signin-layout" aria-labelledby="sign-in-title">
+      <div class="signin-intro"><span class="eyebrow"><span data-icon="truck"></span> VIT CAMPUS MARKETPLACE</span><h1>Project parts.<br><em>At your hostel.</em></h1><p>Order from campus-area shops and follow your parcel to hostel reception.</p></div>
+      <form id="sign-in-form" class="checkout record signin-form">
+        <div><h2 id="sign-in-title" tabindex="-1">Sign in</h2><p>Choose a demo account to try Clutch.</p></div>
+        <label>Role<select id="sign-in-role" name="role"><option value="student">Student</option><option value="shopkeeper">Shopkeeper</option><option value="delivery">Delivery partner</option></select></label>
+        <label id="sign-in-account-label">Demo account<select id="sign-in-account" name="account" required></select></label>
+        <label>Demo password<input id="sign-in-password" name="password" type="password" autocomplete="off" aria-describedby="sign-in-hint" required></label>
+        <p id="sign-in-hint" class="signin-hint">Use <code>circuit-demo</code> for all demo accounts.</p>
+        <p id="sign-in-error" class="signin-error" role="alert" hidden></p>
+        <button class="button full" type="submit">Sign in</button>
+      </form>
+    </section>
+    <section id="shop" hidden>
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span data-icon="truck"></span> SAME-DAY HOSTEL DELIVERY</span>
+          <h1>Project parts.<br><em>At your hostel.</em></h1>
+          <p>From ESP32 boards to robot wheels, get the parts for your next build from nearby shops, delivered on a campus van run.</p>
+          <button class="button lime" id="browse">Browse components</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit1"></div><div class="orbit orbit2"></div>
+          <div class="wire w1"></div><div class="wire w2"></div><div class="wire w3"></div>
+          <div class="chip"><div class="chip-face"><span data-icon="zap"></span><b>CLUTCH</b></div></div>
+          <div class="terminal t1"></div><div class="terminal t2"></div><div class="terminal t3"></div>
+          <div class="hero-tag"><span data-icon="package"></span> Shop → Campus → Hostel</div>
+        </div>
+      </div>
+      <div class="info-strip">
+        <div><span class="feature-icon" data-icon="store"></span><span><strong>Nearby component shops</strong><small>Electronics and mechanical parts</small></span></div>
+        <div><span class="feature-icon" data-icon="clock"></span><span><strong>Same-day van runs</strong><small>Choose an available route at checkout</small></span></div>
+        <div><span class="feature-icon" data-icon="pin"></span><span><strong>Hostel reception drop-off</strong><small>Pick up at your selected block</small></span></div>
+      </div>
+      <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="catalog-head"><div><h2 id="catalog-title">Browse components</h2><p>Find the parts you need for your next project.</p></div><label class="search"><span data-icon="search"></span><input id="query" type="search" placeholder="Search components or shops…" aria-label="Search components or shops"></label></div>
+        <div class="filters"><div id="categories" class="categories" aria-label="Component categories"></div><div class="filter-controls"><label class="sort"><span class="sr-only">Filter by shop</span><select id="catalog-shop"></select></label><label class="sort"><span class="sr-only">Sort products</span><select id="sort"><option value="default">Sort by: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="name">Name: A to Z</option></select></label></div></div>
+        <p class="muted result-count" id="result-count" aria-live="polite"></p>
+        <div id="products" class="products"></div>
+      </section>
+    </section>
+    <section id="orders" class="internal" hidden>
+      <div class="page-heading"><span class="eyebrow">STUDENT VIEW</span><h1>My orders</h1><p>Follow your orders from shop confirmation to hostel reception.</p></div>
+      <div class="order-toolbar"><label class="search"><span data-icon="search"></span><input type="search" id="order-search" placeholder="Search order ID, block or part…" aria-label="Search orders"></label><label class="sort"><span class="sr-only">Filter orders by status</span><select id="order-status"><option value="all">All statuses</option><option value="active">In progress</option><option value="delivered">Delivered</option></select></label></div>
+      <div id="order-list" class="record-list"></div>
+    </section>
+    <section id="operations" class="internal" hidden>
+      <div class="page-heading"><span class="eyebrow" id="operations-label"></span><h1 id="operations-title"></h1><p id="operations-description"></p></div>
+      <div class="categories op-tabs" id="shop-tabs" aria-label="Shopkeeper views"><button class="pill selected" data-role="shopkeeper">Shop orders</button><button class="pill" data-role="inventory">Inventory</button></div>
+      <div id="ops-content" class="record-list"></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><strong>Clutch</strong><span>Independent demo · Sample stock and simulated delivery</span></div></footer>
+  <dialog id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head"><h2 id="drawer-title">Your cart</h2><button class="icon-button" id="close-drawer" aria-label="Close" data-icon="x"></button></div>
+    <div id="drawer-body"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
