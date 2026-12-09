@@ -1,28 +1,43 @@
 # Clutch
 
-Clutch is a campus marketplace demo for VIT Vellore. Say you need an ESP32 and jumper wires for a lab project. In Clutch, you can find both at nearby shops, add them to your cart, and pick a van run that drops them at your hostel reception.
+A marketplace for getting project and hackathon parts delivered to your hostel at VIT Vellore.
 
-[**Try the live demo**](https://clutch-rose-five.vercel.app/) · Use `circuit-demo` for every demo account.
+[**Open Clutch on Vercel**](https://clutch-rose-five.vercel.app/)  
+The demo is public. Pick a role and use **`circuit-demo`** as the password.
 
-## Try an order from start to finish
+## Why I wanted this at VIT
 
-1. Sign in as **Student 01**, add an **ESP32 DevKit V1** to your cart, and choose a hostel block and delivery slot at checkout.
-2. Sign out and sign in as the **Circuit House** shopkeeper. Confirm the order and mark it packed. The Inventory tab is also where you can update stock or add a component.
-3. Switch to the **Campus Van Team** account. Start loading, put the parcel on the van, dispatch the run, and mark the parcel delivered.
-4. Sign back in as **Student 01** and open **My orders** to see the delivery status.
+Getting components for projects and hackathons is inconvenient, especially for freshers who can’t go out initially. If you need a sensor or a motor to finish a build, even getting that one part can be a hassle.
 
-Use the same browser throughout. Clutch stores demo orders and inventory locally, so each role can pick up where the last one left off. Stock and deliveries are simulated, and there’s no payment step.
+My idea was to link nearby shopkeepers with the delivery vans VIT already uses for packages. Students could order electronics and mechanical parts online and get them delivered straight to their hostel reception, ideally within the same day.
 
-## Run it locally
+## What Clutch can do
 
-Clutch uses plain HTML, CSS, and JavaScript. If you have Python 3, run:
+- **Shop for project parts.** Search across shops, filter by category or seller, and check stock before adding parts to your cart.
+- **Choose a hostel delivery slot.** Pick your hostel block at checkout. Same-day slots are available before the route’s cutoff. After the cutoff, the demo shows eligible slots for the next day.
+- **Track each parcel.** See the van route, delivery window, and parcel status in **My orders**. An order from multiple shops shows each shop’s parcel separately.
+- **Manage stock and deliveries.** Shopkeepers can add parts and update stock. Delivery partners can see which parcels and hostel stops are on each van run.
 
-```sh
-git clone https://github.com/yeashaswi/clutch.git
-cd clutch
-python3 -m http.server 8000
-```
+## How to use the demo
 
-Then open [localhost:8000](http://localhost:8000).
+For a full walkthrough, place one order and switch roles in the same browser. Orders and stock changes are saved in that browser. The shops, stock, and deliveries are simulated, and there’s no payment step.
 
-The page is in [`index.html`](index.html), the styling is in [`style.css`](style.css), and the catalog, cart, and order logic are in [`app.js`](app.js). Vercel serves the files directly with no build step.
+### Student
+
+1. Choose **Student** and sign in as **Student 01**.
+2. Open **Shop** and add a part to your cart. Try the **ESP32 DevKit V1** from **Circuit House** so you know which shop account to use next.
+3. Open **Cart**, continue to checkout, choose your hostel block and delivery slot, and select **Place demo order**.
+4. Open **My orders** to follow each parcel from **Placed** through **Confirmed**, **Ready for pickup**, **On the van**, and **Delivered**. The order also shows where to pick it up.
+
+### Shopkeeper
+
+1. Choose **Shopkeeper** and sign in to the shop that sold the part, such as **Circuit House**.
+2. Find the order under **Shop orders**. Select **Confirm order**, then **Mark packed** when it’s ready for the van.
+3. To manage listings, open **Inventory**. Change a stock quantity and select **Update**, or use **Add component** to publish a new part with its price, specifications, and starting stock.
+
+### Delivery partner
+
+1. Choose **Delivery partner** and sign in as **Campus Van Team**.
+2. In **Van dispatch**, find the order’s run. Select **Start loading**, then **Load onto van** for each packed parcel.
+3. Once all parcels are on board, select **Dispatch van**.
+4. At each hostel reception, select **Mark delivered** for the parcel. Select **Complete run** after every parcel on that run is delivered.
